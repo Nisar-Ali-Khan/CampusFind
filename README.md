@@ -1,4 +1,3 @@
-
 # CampusFind — Cloud-Based Lost & Found Management System
 
 CampusFind is a web-based Lost & Found platform for university students. Students can report lost or found items, browse reports, and submit claims. Administrators can manage users, item reports, and claims.
@@ -88,60 +87,271 @@ The alarm being in `OK` state means the metric was below the configured threshol
 
 ## Screenshots and Evidence
 
-The screenshots below were extracted from the project progress document provided for this README. They are stored in `docs/images/` so GitHub can display them directly. The original 44 images are included.
+The following figures document the actual development, application, AWS deployment, storage, and monitoring steps. Each caption explains what is visible and why the screenshot is included.
 
-### Environment and database setup
-![Project evidence 01](docs/images/image-01.png)
-![Project evidence 02](docs/images/image-02.png)
-![Project evidence 03](docs/images/image-03.png)
-![Project evidence 04](docs/images/image-04.png)
-![Project evidence 05](docs/images/image-05.png)
-![Project evidence 06](docs/images/image-06.png)
-![Project evidence 07](docs/images/image-07.png)
-![Project evidence 08](docs/images/image-08.png)
-![Project evidence 09](docs/images/image-09.png)
-![Project evidence 10](docs/images/image-10.png)
+### Figure 1. Development environment version check
 
-### EC2 provisioning, database deployment, and application setup
+![Figure 1: Development environment version check](docs/images/image-01.png)
 
-![Project evidence 11](docs/images/image-11.png)
-![Project evidence 12](docs/images/image-12.png)
-![Project evidence 13](docs/images/image-13.png)
-![Project evidence 14](docs/images/image-14.png)
-![Project evidence 15](docs/images/image-15.png)
-![Project evidence 16](docs/images/image-16.png)
-![Project evidence 17](docs/images/image-17.png)
-![Project evidence 18](docs/images/image-18.png)
-![Project evidence 19](docs/images/image-19.png)
-![Project evidence 20](docs/images/image-20.png)
-![Project evidence 21](docs/images/image-21.png)
-![Project evidence 22](docs/images/image-22.png)
-![Project evidence 23](docs/images/image-23.png)
-![Project evidence 24](docs/images/image-24.png)
-![Project evidence 25](docs/images/image-25.png)
-![Project evidence 26](docs/images/image-26.png)
-![Project evidence 27](docs/images/image-27.png)
-![Project evidence 28](docs/images/image-28.png)
-![Project evidence 29](docs/images/image-29.png)
-![Project evidence 30](docs/images/image-30.png)
-![Project evidence 31](docs/images/image-31.png)
-![Project evidence 32](docs/images/image-32.png)
+**Figure 1.** The terminal displays the installed Python, Git, and MySQL Server versions used to prepare the development environment.
 
-### S3 storage, IAM role, and CloudWatch monitoring
+### Figure 2. MySQL command-line login
 
-![Project evidence 33](docs/images/image-33.png)
-![Project evidence 34](docs/images/image-34.png)
-![Project evidence 35](docs/images/image-35.png)
-![Project evidence 36](docs/images/image-36.png)
-![Project evidence 37](docs/images/image-37.png)
-![Project evidence 38](docs/images/image-38.png)
-![Project evidence 39](docs/images/image-39.png)
-![Project evidence 40](docs/images/image-40.png)
-![Project evidence 41](docs/images/image-41.png)
-![Project evidence 42](docs/images/image-42.png)
-![Project evidence 43](docs/images/image-43.png)
-![Project evidence 44](docs/images/image-44.png)
+![Figure 2: MySQL command-line login](docs/images/image-02.png)
 
+**Figure 2.** The MySQL command-line client is opened to begin database setup.
+
+### Figure 3. CampusFind database creation
+
+![Figure 3: CampusFind database creation](docs/images/image-03.png)
+
+**Figure 3.** The SQL command creates the `campusfind` database for the application.
+
+### Figure 4. Database table creation
+
+![Figure 4: Database table creation](docs/images/image-04.png)
+
+**Figure 4.** The SQL statements define the users, items, and claims tables and their relationships.
+
+### Figure 5. Database table verification
+
+![Figure 5: Database table verification](docs/images/image-05.png)
+
+**Figure 5.** The `SHOW TABLES` command confirms that the three CampusFind tables exist.
+
+### Figure 6. Flask dependencies installation
+
+![Figure 6: Flask dependencies installation](docs/images/image-06.png)
+
+**Figure 6.** The terminal shows installation of the Python packages required by the Flask application.
+
+### Figure 7. CampusFind source code in Visual Studio Code
+
+![Figure 7: CampusFind source code in Visual Studio Code](docs/images/image-07.png)
+
+**Figure 7.** The project is open in Visual Studio Code, showing the application source and project files.
+
+### Figure 8. CampusFind application development view
+
+![Figure 8: CampusFind application development view](docs/images/image-08.png)
+
+**Figure 8.** The editor and terminal show the Flask project during implementation and local testing.
+
+### Figure 9. Student registration page
+
+![Figure 9: Student registration page](docs/images/image-09.png)
+
+**Figure 9.** The registration form allows a new student to create a CampusFind account.
+
+### Figure 10. User login page
+
+![Figure 10: User login page](docs/images/image-10.png)
+
+**Figure 10.** The login form allows registered users to sign in to CampusFind.
+
+### Figure 11. Student dashboard
+
+![Figure 11: Student dashboard](docs/images/image-11.png)
+
+**Figure 11.** The student dashboard provides navigation to item reporting, browsing, and account activities.
+
+### Figure 12. Administrator dashboard
+
+![Figure 12: Administrator dashboard](docs/images/image-12.png)
+
+**Figure 12.** The administrator dashboard displays management options and an overview of platform records.
+
+### Figure 13. Item and claim management view
+
+![Figure 13: Item and claim management view](docs/images/image-13.png)
+
+**Figure 13.** The management table presents records and their current statuses for administrative review.
+
+### Figure 14. Report an item form
+
+![Figure 14: Report an item form](docs/images/image-14.png)
+
+**Figure 14.** The report form collects the item title, description, category, location, type, and related details.
+
+### Figure 15. Lost or found item submission form
+
+![Figure 15: Lost or found item submission form](docs/images/image-15.png)
+
+**Figure 15.** The item reporting interface provides fields for submitting a lost or found item report.
+
+### Figure 16. Admin item management page
+
+![Figure 16: Admin item management page](docs/images/image-16.png)
+
+**Figure 16.** The administrator can review item reports and access available management actions.
+
+### Figure 17. Administrative records view
+
+![Figure 17: Administrative records view](docs/images/image-17.png)
+
+**Figure 17.** The screenshot shows an administrative table used to inspect application records.
+
+### Figure 18. Student profile page
+
+![Figure 18: Student profile page](docs/images/image-18.png)
+
+**Figure 18.** The profile page displays account information and profile-related actions.
+
+### Figure 19. Local application request log
+
+![Figure 19: Local application request log](docs/images/image-19.png)
+
+**Figure 19.** The terminal displays application requests and responses during local testing.
+
+### Figure 20. AWS console and service setup
+
+![Figure 20: AWS console and service setup](docs/images/image-20.png)
+
+**Figure 20.** The AWS console is open during the configuration of cloud resources for CampusFind.
+
+### Figure 21. AWS resource configuration
+
+![Figure 21: AWS resource configuration](docs/images/image-21.png)
+
+**Figure 21.** The console shows configuration fields for the cloud resource being prepared.
+
+### Figure 22. AWS deployment configuration
+
+![Figure 22: AWS deployment configuration](docs/images/image-22.png)
+
+**Figure 22.** The screenshot records the next stage of configuring the AWS environment.
+
+### Figure 23. EC2 instance metrics selection
+
+![Figure 23: EC2 instance metrics selection](docs/images/image-23.png)
+
+**Figure 23.** CloudWatch lists EC2 per-instance metrics for the CampusFind server.
+
+### Figure 24. EC2 terminal and server information
+
+![Figure 24: EC2 terminal and server information](docs/images/image-24.png)
+
+**Figure 24.** The terminal shows commands and output used to inspect the EC2 environment.
+
+### Figure 25. EC2 application deployment commands
+
+![Figure 25: EC2 application deployment commands](docs/images/image-25.png)
+
+**Figure 25.** The terminal records application deployment and server configuration commands.
+
+### Figure 26. EC2 instance connection
+
+![Figure 26: EC2 instance connection](docs/images/image-26.png)
+
+**Figure 26.** The screenshot shows a connected EC2 terminal session used to administer the instance.
+
+### Figure 27. Application service configuration
+
+![Figure 27: Application service configuration](docs/images/image-27.png)
+
+**Figure 27.** The terminal shows service setup and application configuration on the EC2 host.
+
+### Figure 28. Server package and dependency setup
+
+![Figure 28: Server package and dependency setup](docs/images/image-28.png)
+
+**Figure 28.** The terminal output records installation or verification of required server packages.
+
+### Figure 29. Application server setup
+
+![Figure 29: Application server setup](docs/images/image-29.png)
+
+**Figure 29.** The terminal shows commands used to configure and run the CampusFind application server.
+
+### Figure 30. Nginx and application service checks
+
+![Figure 30: Nginx and application service checks](docs/images/image-30.png)
+
+**Figure 30.** The terminal displays checks related to the web server and application service.
+
+### Figure 31. EC2 deployment verification
+
+![Figure 31: EC2 deployment verification](docs/images/image-31.png)
+
+**Figure 31.** The terminal shows deployment verification commands and their output.
+
+### Figure 32. CampusFind live website
+
+![Figure 32: CampusFind live website](docs/images/image-32.png)
+
+**Figure 32.** The deployed CampusFind homepage is opened in a web browser on the EC2 public address.
+
+### Figure 33. AWS S3 and IAM configuration
+
+![Figure 33: AWS S3 and IAM configuration](docs/images/image-33.png)
+
+**Figure 33.** The AWS console shows the storage and access configuration used for CampusFind image storage.
+
+### Figure 34. Amazon S3 bucket configuration
+
+![Figure 34: Amazon S3 bucket configuration](docs/images/image-34.png)
+
+**Figure 34.** The S3 console displays the CampusFind bucket and its configuration.
+
+### Figure 35. S3 bucket access and security settings
+
+![Figure 35: S3 bucket access and security settings](docs/images/image-35.png)
+
+**Figure 35.** The screenshot shows S3 access or security settings used to keep uploaded images private.
+
+### Figure 36. S3 object storage verification
+
+![Figure 36: S3 object storage verification](docs/images/image-36.png)
+
+**Figure 36.** The S3 console displays objects stored for the CampusFind application.
+
+### Figure 37. EC2 IAM role configuration
+
+![Figure 37: EC2 IAM role configuration](docs/images/image-37.png)
+
+**Figure 37.** The IAM console shows the role or permissions associated with the EC2 instance.
+
+### Figure 38. IAM policy details
+
+![Figure 38: IAM policy details](docs/images/image-38.png)
+
+**Figure 38.** The policy view displays permissions used by the EC2 role to access the CampusFind S3 bucket.
+
+### Figure 39. S3 bucket object listing
+
+![Figure 39: S3 bucket object listing](docs/images/image-39.png)
+
+**Figure 39.** The S3 console lists the stored project objects and their metadata.
+
+### Figure 40. CloudWatch CPU utilization metric
+
+![Figure 40: CloudWatch CPU utilization metric](docs/images/image-40.png)
+
+**Figure 40.** CloudWatch displays the CPUUtilization graph for the CampusFind EC2 instance.
+
+### Figure 41. CloudWatch alarm configuration
+
+![Figure 41: CloudWatch alarm configuration](docs/images/image-41.png)
+
+**Figure 41.** The alarm setup screen defines the CPU threshold and evaluation period.
+
+### Figure 42. SNS email notification setup
+
+![Figure 42: SNS email notification setup](docs/images/image-42.png)
+
+**Figure 42.** The notification configuration selects or creates an SNS topic for alarm messages.
+
+### Figure 43. CloudWatch alarm creation confirmation
+
+![Figure 43: CloudWatch alarm creation confirmation](docs/images/image-43.png)
+
+**Figure 43.** The AWS console confirms that the CampusFind high-CPU alarm was created successfully.
+
+### Figure 44. CloudWatch alarm in OK state
+
+![Figure 44: CloudWatch alarm in OK state](docs/images/image-44.png)
+
+**Figure 44.** The alarm detail page shows the CPU metric below the configured threshold and the alarm in OK state.
 ## Run Locally
 
 1. Install Python and MariaDB/MySQL.
