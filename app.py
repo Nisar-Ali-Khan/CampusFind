@@ -1,12 +1,13 @@
 import os
 import uuid
+import boto3
 
 from dotenv import load_dotenv
 from PIL import Image
 from flask_wtf.csrf import CSRFProtect
 from werkzeug.utils import secure_filename
 
-from flask import Flask, render_template, request, redirect, flash, session, abort
+from flask import Flask, render_template, request, redirect, flash, session, abort, url_for
 from werkzeug.security import generate_password_hash, check_password_hash
 from config import configure_database, mysql
 
@@ -29,8 +30,11 @@ app.config['SESSION_COOKIE_SECURE'] = (
 )
 os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
 
-configure_database(app)
+S3_BUCKET_NAME = os.getenv('S3_BUCKET_NAME', '').strip()
+AWS_REGION = os.getenv('AWS_REGION', 'us-east-1').strip()
+s3 = boto3.client('s3', region_name=AWS_REGION)
 
+configure_database(app)
 
 def admin_required():
     if 'user_id' not in session:
@@ -38,6 +42,18 @@ def admin_required():
     if session.get('user_role') != 'admin':
         abort(403)
     return None
+
+
+def image_src(image_url):
+    if not image_url:
+        return ''
+    if image_url.startswith('http://') or image_url.startswith('https://'):
+        return image_url
+    return url_for('static', filename=image_url)
+
+
+app.jinja_env.globals['image_src'] = image_src
+
 
 ALLOWED_EXTENSIONS = {'jpg', 'jpeg', 'png', 'webp'}
 
@@ -74,6 +90,27 @@ def save_item_image(file):
         raise ValueError('The image content does not match its file extension.')
 
     filename = f"{uuid.uuid4().hex}.{extension}"
+    s3_key = f"items/{filename}"
+
+    if S3_BUCKET_NAME:
+        file.stream.seek(0)
+        s3.upload_fileobj(
+            file.stream,
+            S3_BUCKET_NAME,
+            s3_key,
+            ExtraArgs={
+                'ContentType': {
+                    'jpg': 'image/jpeg',
+                    'jpeg': 'image/jpeg',
+                    'png': 'image/png',
+                    'webp': 'image/webp',
+                }[extension]
+            }
+        )
+        if AWS_REGION == 'us-east-1':
+            return f"https://{S3_BUCKET_NAME}.s3.amazonaws.com/{s3_key}"
+        return f"https://{S3_BUCKET_NAME}.s3.{AWS_REGION}.amazonaws.com/{s3_key}"
+
     file.save(os.path.join(app.config['UPLOAD_FOLDER'], filename))
     return f"uploads/{filename}"
 
@@ -885,12 +922,17 @@ def manage_admin_item(item_id):
         cursor.execute("DELETE FROM claims WHERE item_id = %s", (item_id,))
         cursor.execute("DELETE FROM items WHERE id = %s", (item_id,))
         if item['image_url']:
-            image_path = os.path.join(
-                app.config['UPLOAD_FOLDER'],
-                os.path.basename(item['image_url'])
-            )
-            if os.path.isfile(image_path):
-                os.remove(image_path)
+            image_url = item['image_url']
+            if S3_BUCKET_NAME and image_url.startswith('http'):
+                s3_key = '/'.join(image_url.split('/')[-2:])
+                s3.delete_object(Bucket=S3_BUCKET_NAME, Key=s3_key)
+            else:
+                image_path = os.path.join(
+                    app.config['UPLOAD_FOLDER'],
+                    os.path.basename(image_url)
+                )
+                if os.path.isfile(image_path):
+                    os.remove(image_path)
         flash('Item and its claims deleted.')
     else:
         cursor.close()

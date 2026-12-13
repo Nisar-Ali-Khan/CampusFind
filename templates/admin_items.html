@@ -78,7 +78,7 @@
                     <tr>
                         <td>
                             {% if item.image_url %}
-                                <img src="{{ url_for('static', filename=item.image_url) }}" class="item-thumb" alt="{{ item.title }}">
+                                <img src="{{ image_src(item.image_url) }}" class="item-thumb" alt="{{ item.title }}">
                             {% else %}
                                 <i class="bi bi-image fs-3 text-secondary"></i>
                             {% endif %}

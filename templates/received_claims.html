@@ -136,7 +136,7 @@
 
                     {% if claim.image_url %}
                         <img
-                            src="{{ url_for('static', filename=claim.image_url) }}"
+                            src="{{ image_src(claim.image_url) }}"
                             class="item-image"
                             alt="{{ claim.title }}">
                     {% else %}

@@ -231,7 +231,7 @@
 
                 {% if item.image_url %}
                     <img
-                        src="{{ url_for('static', filename=item.image_url) }}"
+                        src="{{ image_src(item.image_url) }}"
                         class="item-image"
                         alt="{{ item.title }}">
                 {% else %}
