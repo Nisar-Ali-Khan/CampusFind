@@ -26,7 +26,7 @@ app.config['UPLOAD_FOLDER'] = os.path.join(
 app.config['SESSION_COOKIE_HTTPONLY'] = True
 app.config['SESSION_COOKIE_SAMESITE'] = 'Lax'
 app.config['SESSION_COOKIE_SECURE'] = (
-    os.getenv('FLASK_DEBUG', 'False').lower() != 'true'
+    os.getenv('SESSION_COOKIE_SECURE', 'False').lower() == 'true'
 )
 os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
 
