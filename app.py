@@ -47,6 +47,17 @@ def admin_required():
 def image_src(image_url):
     if not image_url:
         return ''
+    if image_url.startswith('https://') and '.amazonaws.com/' in image_url:
+        from urllib.parse import urlparse
+        s3_key = urlparse(image_url).path.lstrip('/')
+        return s3.generate_presigned_url(
+            'get_object',
+            Params={
+                'Bucket': S3_BUCKET_NAME,
+                'Key': s3_key
+            },
+            ExpiresIn=3600
+        )
     if image_url.startswith('http://') or image_url.startswith('https://'):
         return image_url
     return url_for('static', filename=image_url)
