@@ -1,0 +1,11 @@
+
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pem
+*.ppk
+campusfind.sql
+campusfind_fixed.sql
+static/uploads/*
